@@ -1,16 +1,7 @@
-# from PackageB import moduleB,moduleA,moduleC
+from Day12.PackageB import moduleA
 
-# # print(moduleA.a)
-# # moduleA.add(3,7)
-# # moduleA.sub(6,4)
-
-# # print(moduleB.b)
-# # print(moduleB.odd(6))
-
-# print(moduleC.c)
-# print(moduleC.show())
-
-
-import PackageB.moduleA as A1
-
-A1.sub(44,33)
+print(moduleA.a)
+print(moduleA.add(10,20))
+print(moduleA.sub(10,20))
+print(moduleA.mul(10,20))
+print(moduleA.div(10,20))
