@@ -44,3 +44,82 @@ elif per >=40:
     print("Grade F")
 else:
     print("Fail ")
+
+# # 4. Build a simple calculator using match (+, -, *, /).
+
+num1 = int(input("Enter first number: "))
+num2 = int(input("Enter second number: "))
+op = input("Enter the operator (+, -, *, /): ")
+
+match op:
+    case '+':
+        print(f"{num1} + {num2} = {num1 + num2}")
+    case '-':
+        print(f"{num1} - {num2} = {num1 - num2}")
+    case '*':
+        print(f"{num1} * {num2} = {num1 * num2}")
+    case '/':
+        if num2 != 0:
+            print(f"{num1} / {num2} = {num1 / num2}")
+        else:
+            print("Error: Division by zero is not allowed.")
+
+# # 5. Check whether a character is a vowel or a consonant.
+
+word = input("Enter a character: ")
+
+if len(word) == 1 and word.isalpha():
+    if word.lower() in 'aeiou':
+        print(f"{word} is a vowel.")
+    else:
+        print(f"{word} is a consonant.")
+else:
+    print("Please enter a single alphabetic character.")
+
+# # 6. Build an ATM menu (balance, deposit, withdraw, exit).
+
+balance = 1000 
+
+while True:
+    print("\nATM Menu:")
+    print("1. Check Balance")
+    print("2. Deposit")
+    print("3. Withdraw")
+    print("4. Exit")
+
+    choice = input("Enter your choice (1-4): ")
+
+    if choice == '1':
+        print(f"Your current balance is: ${balance}")
+    elif choice == '2':
+        deposit_amount = float(input("Enter amount to deposit: "))
+        if deposit_amount > 0:
+            balance += deposit_amount
+            print(f"${deposit_amount} deposited successfully.")
+        else:
+            print("Please enter a valid amount.")
+    elif choice == '3':
+        withdraw_amount = float(input("Enter amount to withdraw: "))
+        if 0 < withdraw_amount <= balance:
+            balance -= withdraw_amount
+            print(f"${withdraw_amount} withdrawn successfully.")
+        else:
+            print("Insufficient balance or invalid amount.")
+    elif choice == '4':
+        print("Thank you for using the ATM. Goodbye!")
+        break
+    else:
+        print("Invalid choice. Please try again.")
+
+# # 7. Check whether a triangle is equilateral, isosceles or scalene.
+
+side1 = float(input("Enter length of first side: "))
+side2 = float(input("Enter length of second side: "))
+side3 = float(input("Enter length of third side: "))
+
+if side1 == side2 == side3:
+    print("The triangle is equilateral.")
+elif side1 == side2 or side2 == side3 or side1 == side3:
+    print("The triangle is isosceles.")
+else:
+    print("The triangle is scalene.")
