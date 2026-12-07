@@ -123,3 +123,55 @@ elif side1 == side2 or side2 == side3 or side1 == side3:
     print("The triangle is isosceles.")
 else:
     print("The triangle is scalene.")
+
+# 8. Calculate electricity bill amount using slab rates.
+
+units = float(input("Enter the number of units consumed: "))
+
+if units <= 100:
+    bill_amount = units * 5
+elif units > 200:
+    bill_amount = (100 * 5) + ((units-100) * 7) 
+elif units >300:
+     bill_amount = (100 *5) + (100 * 7) + ((units -200) * 10)
+elif units >400:
+    bill_amount = (100 *5) + (100 * 7) + (100 * 10) + ((units -300) * 15)
+else:
+    print("Invalid number of units.")
+
+print(f"Your electricity bill amount is: Rs{bill_amount}")
+
+# 9. Check whether a number is positive, negative or zero using a nested if.
+
+num = int(input("Enter a number: "))
+
+if num >= 0:
+    if num == 0:
+        print("The number is zero.")
+    else:
+        print("The number is positive.")
+else:
+    print("The number is negative.")
+
+# 10. Given a day number (1-7), print the day name using match
+
+day = int(input("Enter number (1-7): "))
+
+match day :
+    case 1:
+        print("Monday")
+    case 2:
+        print("Tuesday")
+    case 3:
+        print("Wedsenday")
+    case 4:
+        print("Thusday")
+    case 5:
+        print("Friday")
+    case 6:
+        print("Saturday")
+    case 7:
+        print("Sunday")
+    case _:
+        print("Invalid statement...")
+        
