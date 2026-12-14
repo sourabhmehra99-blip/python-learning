@@ -134,27 +134,24 @@ class display():
 
 
 class data():
-    def __init__(self,patient,date,time):
+    def __init__(self,patient,doctor,date,time):
         
         self.date = date
         self.time = time
         self.patient = patient
-        self.patient_id = {
-      
+        Appointment = {
+     "patient id": self.patient.patient_id,
      "patient_name": self.patient.name,
      "patient_age": self.patient.age,
      "mobile": self.patient.moblie,
+     "Conselting Doctor" : doctor,
      "Appointment date": date.strftime("%d-%m-%Y"),
-     "Time": time
+     "Timing": time
         }
         with open("patient_details.json", "w") as file:
-             json.dump(self.patient_id,file,indent=4)
+             json.dump(Appointment,file,indent=4)
 
-# with open("patient_details.json", "r") as file:
-#     data = json.load(file)
 
-# print(data)
-# print(data["patient_name"])
 p1 = Patient_Registration()
 d1 = Doctor()
 selected_doctor = d1.selected_doctor()
@@ -166,4 +163,4 @@ time = a1.time()
 d1 = display(p1,selected_doctor,date,time)
 d1.show_details()
 
-date = data(p1,date,time)
+date = data(patient=p1,doctor=selected_doctor,date=date,time=time)
