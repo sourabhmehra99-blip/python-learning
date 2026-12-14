@@ -1,19 +1,15 @@
 import random
 from datetime import datetime,timedelta 
-
-class PatientRegestration :
+class Patient_Registration:
     def __init__(self):
-        self.name = input("Enter patient name: ")
-        self.age = int(input("Enter patient age: "))
-        self.moblie = input("Enter moblie number: ")
-        self.password = input("Enter password: ")
+        self.name = input("Enter Patient name: ")
+        self.age = int(input("Enter you age: "))
+        self.moblie = (input("Enter Moblie number: "))
+        self.password = input("Enter your password: ")
 
-        # patient Id 
-        self.patient_id = random.randint(10000000,99999999)
-        return self.patient_id
-
-    def display_details(self):
-        print(f"Patient name : {self.name}\nPatient age : {self.age}\nPatient_Id : {self.patient_id}")
+     
+        self.patient_id = random.randint(10000000,999999999)
+        
 
 class Doctor :
     def __init__(self):
@@ -39,82 +35,110 @@ class Doctor :
                 "specialization": "Neurologist"
             }
         }
+
     def selected_doctor(self):
+     print("\n===== AVAILABLE DOCTORS =====")
+    
+     for key, value in self.doctors.items():
+        print(f"{key}: {value['name']}")
 
-        print("\n===== AVAILABLE DOCTORS =====")
+     choice = int(input("Enter selected doctor(1-3): "))
 
-        for key, value in self.doctors.items():
-            print(f"{key}: {value['name']}")
-
-        while True:
-            try:
-                choice = int(input("Enter you choice: "))
-
-                if choice in self.doctors:
-
-                    doctor = self.doctors[choice]
-
-                    print("====Doctor Details====")
-                    print(f"Doctor's Name : {doctor['name']}")
-                    print(f"Doctor Degree : {doctor['degree']}")
-                    print(f"Doctor Experience : {doctor['experience']}")
-                    print(f"Sepecialization In : {doctor["specialization"]}")
-
-                    return doctor
-                
-                else:
-                    print("Select Valid statement...")
-            except ValueError:
-                print("Please Enter a number..")
-
-
-
-class Appointment :
-    def __init__(self,doctor):
-        # self.patient = patient_id
-        self.doctor = doctor
-        self.date = None
+     if choice in self.doctors:
+        doctor = self.doctors[choice]
         
+        print("====Doctor Details====")
+        print(f"Doctor's Name : {doctor['name']}")
+        print(f"Doctor Degree : {doctor['degree']}")
+        print(f"Doctor Experience : {doctor['experience']}")
+        print(f"Sepecialization In : {doctor["specialization"]}")
+        
+        return doctor
+                        
+     else:
+        print("Select Valid statement...")
+     
 
-    def appointment(self):
-        print("======Appointemt Avaliable======")
-        today = datetime.today()
+class Appointment:
+   def __init__(self):
+       pass
+   def appointment(self):
+            print("======Appointemt Avaliable======")
+            today = datetime.today()
 
-        dates = []
-        for i in range(5):
-            random_days = random.randint(1,30)
-            date = today + timedelta(days=random_days)
-            dates.append(date.strftime("%d-%m-%Y"))
-        dates = sorted(dates)
+            random_days = random.sample(range(1,30),5)
+            dates = []
 
-        for i in range(len(dates)):
-            print(f"{i+1}.{dates[i]}")
+            for days in random_days:
+                date = today + timedelta(days=days)
+                dates.append(date)
 
-        while True: 
-            try:
-                choice = int(input("Enter you choice: "))
-            
-                for i in range(len(dates)):
-                    if choice == i+1:
-                     date = dates[i]
-                     print(f"you selected dates is {dates[i]}")
-                     return date
-                     
-                else:
-                     print("Please enter optional dates number..")
-            except:
-                print("please Enter number...")
+            dates.sort()
+    
+            for i, date in enumerate(dates, start=1):
+              print(f"{i}. {date.strftime('%d-%m-%Y')}")
+    
+            while True: 
+                try:
+                    choice = int(input("Enter you choice: "))
+                
+                    for i in range(len(dates)):
+                        if choice == i+1:
+                         selected_date = dates[i]
+                         date = dates[i]
+                         print(f"you selected dates is {dates[i]}")
+                         return selected_date
+                    else:
+                         print("Please enter optional dates number..")
+                except:
+                    print("please Enter number...")
+   def time(self):
+    time_slots = [
+    "10:00 AM",
+    "12:00 PM",
+    "02:00 PM",
+    "04:00 PM",
+    "06:00 PM"
+]
 
-    def display(self):
-        # print(f"patient_id : {self.patient}")
-        print(f"Doctor name : {self.doctor}")
-        print(f"The appointment date : {self.date}")
+    print("====select relevent time====")
+    for i, time in enumerate(time_slots, start=1):
+        
+        print(f"{i}. {time}")
+    while True:
+        try:
+            choice = int(input("Select your time: "))
 
-# p1 = PatientRegestration()
+            if 1 <= choice <= len(time_slots):
+                selected_time = time_slots[choice - 1]
+                print("Your selected time:", selected_time)
+                return selected_time
+            else:
+                print("Invalid selection")
+        except ValueError:
+            print("Invalid choice!!")
+        except:
+            print("Error")
+class display:
+    def __init__(self,patient,doctor,date,time):
+
+        self.patient = patient
+        self.doctor = doctor
+        self.date = date
+        self.time = time
+    def show_details(self):    
+      print(f"Your patient id is {self.patient.patient_id}")
+      print(f"you conselent doctor is {self.doctor['name']}")
+      print(f"you appointment date is {self.date} at {self.time}")
+p1 = Patient_Registration()
+
 
 d1 = Doctor()
-d1.selected_doctor()
+selected_doctor = d1.selected_doctor()
 
-a1 = Appointment(d1)
-a1.appointment()
-a1.display()
+a1 = Appointment()
+date = a1.appointment()
+time = a1.time()
+
+d1 = display(p1,selected_doctor,date,time)
+d1.show_details()
