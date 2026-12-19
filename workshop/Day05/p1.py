@@ -55,10 +55,10 @@ s = "python programming language"
 # print(s.title())      # Python Programming Language
 # print(s.islower())    # True
 
-# w = "PyThOn proGRamMing lanGuaGe"
+w = "PyThOn proGRamMing lanGuaGe"
 
 # print(w.swapcase()) # pYtHoN PROgraMMING LANgUAgE
-# print(w.casefold()) # python programming language
+print(w.casefold()) # python programming language
 # print(w.islower()) # False
 # print(w.isupper()) # False
 # print(s is w) # False
@@ -80,7 +80,7 @@ s = "python programming language"
 # print(username.isalnum())  # True
 # print(username.isalpha())  # False
 
-# password = "priyanshu@123"
+# password = "priyanshu"
 # print(password.isalnum())  # False
 # print(password.isalpha())  # False
 # print(password.isdigit()) # False
@@ -95,8 +95,8 @@ s = "python programming language"
 # d = "\n"
 # print(d.isspace()) # True
 
-# b = "  rahul"
-# print(b.isspace()) # False
+b = "  rahul"
+print(b.isspace()) # False
 
 # _ = "1234.55"
 # __ = "1234"
@@ -148,28 +148,28 @@ s = "python programming language"
 # print("Number of words in the sentence:", len(words))
 # print("Words in the sentence:",len(sentance.split()))
 
-password = input("Enter your password: ")
-cap = False
-dig = False
-sma = False
-spe = False
-if len(password) >= 8:
-    for ch in password:
-        if ch.isupper():
-            cap = True
-        elif ch.islower():
-            sma = True
-        elif ch.isdigit():
-            dig = True
-        else:
-            spe = True
-else:
-    print("Password must be at least 8 characters long")
+# password = input("Enter your password: ")
+# cap = False
+# dig = False
+# sma = False
+# spe = False
+# if len(password) >= 8:
+#     for ch in password:
+#         if ch.isupper():
+#             cap = True
+#         elif ch.islower():
+#             sma = True
+#         elif ch.isdigit():
+#             dig = True
+#         else:
+#             spe = True
+# else:
+#     print("Password must be at least 8 characters long")
 
-if cap and sma and dig and spe:
-    print("Strong password")
-else:
-    print("Weak password")
+# if cap and sma and dig and spe:
+#     print("Strong password")
+# else:
+#     print("Weak password")
 
 
    

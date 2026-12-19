@@ -8,10 +8,8 @@ class Patient_Registration:
         self.moblie = (input("Enter Moblie number: "))
         self.password = input("Enter your password: ")
 
-     
         self.patient_id = random.randint(10000000,999999999)
         
-
 class Doctor :
     def __init__(self):
         self.doctors = {
@@ -60,9 +58,14 @@ class Doctor :
         print("Select Valid statement...")
      
 
-class Appointment:
+class Appointment():
    def __init__(self):
-       pass
+        patient_id = input("Enter your patient id: ")
+        if patient_id == str(p1.patient_id):
+            print("Patient id is valid")
+            
+        
+
    def appointment(self):
             print("======Appointemt Avaliable======")
             today = datetime.today()
@@ -120,47 +123,78 @@ class Appointment:
             print("Invalid choice!!")
         except:
             print("Error")
-class display():
+
+
+
+class Booking():
     def __init__(self,patient,doctor,date,time):
 
+        self.appointment_id = random.randint(10000000, 999999999)
+        self.date = date
+        self.time = time
         self.patient = patient
         self.doctor = doctor
-        self.date = date
-        self.time = time
-    def show_details(self):    
-      print(f"Your patient id is {self.patient.patient_id}")
-      print(f"you conselent doctor is {self.doctor['name']}")
-      print(f"you appointment date is {self.date} at {self.time}")
-
-
-class data():
-    def __init__(self,patient,doctor,date,time):
-        
-        self.date = date
-        self.time = time
-        self.patient = patient
-        Appointment = {
-     "patient id": self.patient.patient_id,
-     "patient_name": self.patient.name,
-     "patient_age": self.patient.age,
-     "mobile": self.patient.moblie,
-     "Conselting Doctor" : doctor,
-     "Appointment date": date.strftime("%d-%m-%Y"),
-     "Timing": time
+        self.booking = {
+            self.appointment_id: {
+                "patient_id": patient.patient_id,
+                "patient_name": patient.name,
+                "patient_age": patient.age,
+                "mobile": patient.moblie,
+                "doctor_name": self.doctor,
+                "appointment_date": date.strftime("%d-%m-%Y"),
+                "appointment_time": time
+            }
         }
         with open("patient_details.json", "w") as file:
-             json.dump(Appointment,file,indent=4)
+             json.dump(self.booking,file,indent=4)
 
+        print("Appointment booked successfully!")
+        print("Your Appointment ID:", self.appointment_id)
 
-p1 = Patient_Registration()
-d1 = Doctor()
-selected_doctor = d1.selected_doctor()
+class View_details:
+    def __init__(self):
+        self.appointment_id = input("Enter appointment id: ")
+        record = Booking[self.appointment_id]
 
-a1 = Appointment()
-date = a1.appointment()
-time = a1.time()
+        with open("patient_details.json", "r") as file:
+            Booking = json.load(file)
 
-d1 = display(p1,selected_doctor,date,time)
-d1.show_details()
+        if self.appointment_id in Booking:
+            print("Patient Name:", record["patient_name"])
+            print("Patient Age:", self.appointment_id["patient_age"])
+            print("Doctor:", record["doctor_name"])
+            print("Appointment Date:", record["appointment_date"])
+            print("Appointment Time:", record["appointment_time"])
 
-date = data(patient=p1,doctor=selected_doctor,date=date,time=time)
+        else:
+            print("Appointment ID not found!")
+
+while True:
+    print("====Doctor Appointment Booking System====")
+    print("Please select an option:")
+    print("1.Register Patient Details")
+    print("2.See Doctor Details")
+    print("3.Book Appointment")
+    print("4.See Appointment Details")
+    print("5.Exit")
+
+    choice = input("Enter your choice (1-5): ")
+
+    if choice == "1":
+        # Call the function to book an appointment
+        p1 = Patient_Registration()
+    elif choice == "2":
+        d1 = Doctor()
+        selected_doctor = d1.selected_doctor()
+        # print(selected_doctor)
+    elif choice == "3":
+        a1 = Appointment()
+        date = a1.appointment()
+        time = a1.time()
+        Booking(patient=p1,doctor=selected_doctor,date=date,time=time)
+    elif choice == "4":
+        View_details()
+    elif choice == "5":
+        print("Exit")
+        break
+

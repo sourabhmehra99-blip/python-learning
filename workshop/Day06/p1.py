@@ -30,29 +30,29 @@
 
 # l1 =[10,20,30,40,50]
 
-# # l1.append([11,22,33]) # append at the end of the list
+# l1.append([11,22,33]) # append at the end of the list
 # l1.extend([11,22,33]) # extend at the end of the list
 # print(l1)
 
-# list = ['priyanshu','jay','sachin','jayesh']
+list = ['priyanshu','jay','sachin','jayesh']
 
-# x = list.pop() # remove the last element from the list
-# print(list)
-# # print(x)
-# print(list.pop(0)) # remove the element at index 1
-# print(list)
+x = list.pop() # remove the last element from the list
+print(list)
+print(x)
+print(list.pop(0)) # remove the element at index 1
+print(list)
 
 # list.remove('jayesh') # remove the first occurrence of the element
 # print(list)
 
-list = []
+# list = []
 
-n = int(input("Enter the number of elements: "))
-for i in range(n):
-    element = int(input("Enter element: "))
-    list.append(element)
+# n = int(input("Enter the number of elements: "))
+# for i in range(n):
+#     element = int(input("Enter element: "))
+#     list.append(element)
 
-print(list)
-n = int(input("Enter the number to check: "))
-print(n in list) # check if 10 is in the list
+# print(list)
+# n = int(input("Enter the number to check: "))
+# print(n in list) # check if 10 is in the list
 

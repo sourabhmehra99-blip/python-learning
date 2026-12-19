@@ -2,26 +2,26 @@
 # tuple -- ordered ,indexed,inmutable,duplecate allowed
 # set -- unorderd,unindexed,mutable,not allow duplecate
 
-s1 = set()
-print(type(s1))
+# s1 = set()
+# print(type(s1))
 
 
-set = {1,2,3,4}
-print(type(set)) 
+# set = {1,2,3,4}
+# print(type(set)) 
 
 s3 = {12,"raj",66.99,True}
 # print(s3) # it give random order
 
-s3.add("rahul") # add rahul 
+# s3.add("rahul") # add rahul 
 # print(s3)
 
-s3.update([11,22,33,44]) # it use for update multiple value 
-print(s3) 
-# {'rahul', True, 66.99, 33, 'raj', 11, 12, 44, 22}
-s3.remove(2)  # remove if element exist and if not in set give error
-print(s3)
-s3.discard(22) # dont give error
-print(s3)
+# s3.update([11,22,33,44]) # it use for update multiple value 
+# print(s3) 
+# # {'rahul', True, 66.99, 33, 'raj', 11, 12, 44, 22}
+# # s3.remove(2)  # remove if element exist and if not in set give error
+# # print(s3)
+# s3.discard(22) # dont give error
+# print(s3)
 
 print(s3.pop()) # give random values
 
@@ -53,7 +53,7 @@ sm = {"cgmail.com","egmail.com","dgmail.com"}
 
 # emp = emp.difference(sm)
 
-emp.difference_update(sm) 
+emp.difference_update(sm)  # it will remove the common element from emp set and update emp set
 print(emp)
 print(sm)
 print(emp.isdisjoint(sm))

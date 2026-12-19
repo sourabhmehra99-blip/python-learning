@@ -1,19 +1,19 @@
-# Tuple
-t1 = (1, 2, 3, 4, 5)
-print(t1)
-print(type(t1))
+# # Tuple
+# t1 = (1, 2, 3, 4, 5)
+# print(t1)
+# print(type(t1))
 
-t2 = 33,"rutn",99.99
-print(type(t2))
-print(t2)
+# t2 = 33,"rutn",99.99
+# print(type(t2))
+# print(t2)
 
-t3 =(10)
-print(type(t3)) # int
+# t3 =(10)
+# print(type(t3)) # int
 
-t4 =(10,20,30,40,50,60,70,80,90,100)
+# t4 =(10,20,30,40,50,60,70,80,90,100)
 
-print(t4.index(30)) # postion of value in tuple
-print(t4[2]) # accessing value in tuple
+# print(t4.index(30)) # postion of value in tuple
+# print(t4[2]) # accessing value in tuple
 
 # packing
 

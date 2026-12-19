@@ -13,14 +13,15 @@
 # add(4,6)
 # add(10,20,30)
 
-# def display(*details):
-#     if (len(details)>=3):
-#         print("Roll ",details[0])
-#         print("name",details[1])
-#         print("marks ",details[2])
-#         print()
-
-# display(12)
+def display(*details):
+    if (len(details)>=3):
+        print("Roll ",details[0])
+        print("name",details[1])
+        print("marks ",details[2])
+        print()
+    else:
+        print("Error")
+display(12)
 # display(12,"raj",33.4)
 # display(12,"ayush")
 
@@ -91,9 +92,9 @@
 
 # filter - ka use sequence ka asia dataa ko joki s
 
-# l1 = [2,4,5,6,8,7]
-# l2 = list(filter(lambda x: x if x%2==0 else None ,l1))
-# print(l2)
+l1 = [2,4,5,6,8,7]
+l2 = list(filter(lambda x: x if x%2==0 else None ,l1))
+print(l2)
 
 # sorted -  kisi sequence ka data ko sort karna ke liyee
 # syntax - sorted(iterable,reverse,key)
@@ -114,6 +115,6 @@
 # names = sorted(names,key=len)
 # print(names)
 
-l1 = [34,28,44,61,52,10,73]
-l2 = sorted(l1,key =lambda x:x%10)
-print(l2)
+# l1 = [34,28,44,61,52,10,73]
+# l2 = sorted(l1,key =lambda x:x%10)
+# print(l2)

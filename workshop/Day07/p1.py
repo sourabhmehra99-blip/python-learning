@@ -1,29 +1,29 @@
-# LIST COMPRESSION
+# # LIST COMPRESSION
 
-list = [3,4,5-3,-4,77,55,-88,9]
+# list = [3,4,5-3,-4,77,55,-88,9]
 
-list2 = [i for i in list]
-list3 = [i for i in list if i>0]
+# list2 = [i for i in list]
+# list3 = [i for i in list if i>0]
 
-print(list)
-print(list2)
-print(list3)
+# print(list)
+# print(list2)
+# print(list3)
 
-list = [i for i in range(21) if i%2==0]
-print(list)     #[0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
+# list = [i for i in range(21) if i%2==0]
+# print(list)     #[0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
 
 
-l5 = [list[i] for i in range((len(list)//2)+1)]
-print(l5)
+# l5 = [list[i] for i in range((len(list)//2)+1)]
+# print(l5)
 
-l1 = [1,2,3,4,5,6,7]
+# l1 = [1,2,3,4,5,6,7]
 
-l2 = [i*i for i in l1]
-l3 = [i*i*i for i in l1]
+# l2 = [i*i for i in l1]
+# l3 = [i*i*i for i in l1]
 
-print(l1)
-print(l2)
-print(l3)
+# print(l1)
+# print(l2)
+# print(l3)
 
 L4 = [2,3,4,5,6,7,8]
 
